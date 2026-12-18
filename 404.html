@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Server Not Found</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f9f9fb; --fg: #15141a; --muted: #5b5b66;
+    --btn: #0060df; --btn-hover: #0250bb; --btn-fg: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b22; --fg: #fbfbfe; --muted: #cfcfd8;
+      --btn: #00ddff; --btn-hover: #80ebff; --btn-fg: #15141a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  main { width: 100%; max-width: 620px; padding: 2rem; }
+  .icon { width: 64px; height: 64px; margin-bottom: 1.2rem; }
+  h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 1rem; }
+  p { margin: 0 0 .8rem; }
+  ul { margin: 0 0 1.6rem; padding-left: 1.4rem; color: var(--muted); }
+  li { margin-bottom: .3rem; }
+  button {
+    background: var(--btn); color: var(--btn-fg);
+    border: 0; border-radius: 4px; padding: .55rem 1.2rem;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: var(--btn-hover); }
+</style>
+</head>
+<body>
+<main>
+  <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+       stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="32" cy="32" r="24"/>
+    <ellipse cx="32" cy="32" rx="10" ry="24"/>
+    <path d="M8 32h48M12 20h40M12 44h40"/>
+    <path d="M10 10l44 44" stroke="#e22850" stroke-width="4"/>
+  </svg>
+  <h1>Hmm. We’re having trouble finding that site.</h1>
+  <p>We can’t connect to the server at <strong id="h">this address</strong>.</p>
+  <p>If you entered the right address, you can:</p>
+  <ul>
+    <li>Try again later</li>
+    <li>Check your network connection</li>
+    <li>Check that Firefox has permission to access the web (you might be connected but behind a firewall)</li>
+  </ul>
+  <button onclick="location.reload()">Try Again</button>
+</main>
+<script>document.getElementById('h').textContent = location.hostname;</script>
+</body>
+</html>
