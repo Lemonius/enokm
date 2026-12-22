@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slik fungerer enokm.no</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Outfit:wght@300;400;600;700&display=swap');
+
+  :root{
+    --ink:#f1eaff;--mut:#b3a6d1;
+    --purple:#a855f7;--red:#f43f5e;--gold:#fbbf24;--cyan:#22d3ee;
+    --card:linear-gradient(160deg,#1d1035,#0d0718 60%,#1f0a1c);
+    --edge:linear-gradient(135deg,#a855f7,#3b1d6e 40%,#6b1230 65%,#f43f5e);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{background:#07040f}
+  body{margin:0;font-family:Outfit,system-ui,sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+  /* Tåke og stjerner */
+  body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+  body::before{z-index:-2;background:
+    radial-gradient(ellipse at 10% 10%,rgba(124,58,237,.38),transparent 50%),
+    radial-gradient(ellipse at 90% 35%,rgba(190,18,60,.28),transparent 50%),
+    radial-gradient(ellipse at 20% 85%,rgba(14,116,144,.22),transparent 45%),
+    radial-gradient(ellipse at 80% 95%,rgba(147,51,234,.3),transparent 50%)}
+  body::after{z-index:-1;background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 90px 120px,#d8b4fe,transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px,#fde68a,transparent),
+    radial-gradient(1px 1px at 130px 180px,#fff,transparent);
+    background-size:210px 210px;animation:twinkle 4s ease-in-out infinite alternate}
+
+  /* Toppen */
+  header{position:relative;text-align:center;padding:56px 20px 48px;
+    background:radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.45),transparent 70%)}
+  header::before{content:"\2660\FE0E  \2665\FE0E  \2663\FE0E  \2666\FE0E";display:block;white-space:pre;
+    color:var(--gold);font-size:1.4rem;letter-spacing:.3em;margin-bottom:14px;text-shadow:0 0 14px var(--gold)}
+  header::after{content:"";display:block;height:2px;max-width:520px;margin:30px auto 0;
+    background:linear-gradient(90deg,transparent,var(--purple),var(--gold),var(--red),transparent)}
+  header h1{margin:0 0 18px;font-family:'Cinzel Decorative',serif;font-size:clamp(1.7rem,5.5vw,3.1rem);line-height:1.3;
+    animation:glow 3s ease-in-out infinite alternate}
+  header p{margin:8px auto;max-width:620px;color:#d9ccf5}
+
+  main{max-width:1000px;margin:0 auto;padding:20px}
+  section{margin:52px 0}
+  h2{font-family:Cinzel,serif;font-size:1.5rem;margin:0 0 6px;text-shadow:0 0 18px rgba(168,85,247,.8)}
+  h2::after{content:"";display:block;width:90px;height:3px;margin-top:8px;border-radius:9px;
+    background:linear-gradient(90deg,var(--purple),var(--red),transparent)}
+  .sub{color:var(--mut);margin:10px 0 20px}
+
+  /* Kortene */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{position:relative;overflow:hidden;font:inherit;color:inherit;text-align:left;cursor:pointer;
+    padding:20px 20px 30px;border:2px solid transparent;border-radius:18px;
+    background:var(--card) padding-box,var(--edge) border-box;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}
+  .card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);
+    transform:translateX(-100%);transition:transform .6s}
+  .card::after{position:absolute;right:12px;bottom:6px;font-size:1.2rem;opacity:.6;transition:.3s}
+  .card:nth-of-type(4n+1)::after{content:"\2660\FE0E";color:#c084fc}
+  .card:nth-of-type(4n+2)::after{content:"\2665\FE0E";color:var(--red)}
+  .card:nth-of-type(4n+3)::after{content:"\2663\FE0E";color:var(--cyan)}
+  .card:nth-of-type(4n+4)::after{content:"\2666\FE0E";color:var(--gold)}
+  .card:hover,.card:focus-visible{outline:none;transform:translateY(-6px) rotate(-1deg);
+    box-shadow:0 0 28px rgba(168,85,247,.65),0 0 60px rgba(244,63,94,.25)}
+  .card:hover::before,.card:focus-visible::before{transform:translateX(100%)}
+  .card:hover::after,.card:focus-visible::after{opacity:1;transform:rotate(360deg) scale(1.3)}
+  .card .e{font-size:2.5rem;display:block;filter:drop-shadow(0 0 10px rgba(192,132,252,.8))}
+  .card b{display:block;margin-top:8px;font-size:1.08rem}
+  .card span.s{color:var(--mut);font-size:.9rem}
+  .card .n{float:right;width:28px;height:28px;line-height:28px;border-radius:50%;text-align:center;
+    font-size:.85rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--red));
+    box-shadow:0 0 12px var(--purple)}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px}
+  .flow .card{flex:1 1 170px;max-width:220px;text-align:center}
+  .arrow{align-self:center;font-size:1.8rem;color:var(--gold);text-shadow:0 0 12px var(--gold)}
+
+  .tag{display:inline-block;margin-top:10px;padding:3px 14px;border-radius:99px;font-size:.8rem;font-weight:700;border:1px solid}
+  .free .tag{color:#5eead4;background:rgba(20,184,166,.14)}
+  .paid .tag{color:var(--gold);background:rgba(251,191,36,.14)}
+  .total{margin-top:18px;padding:20px;text-align:center;font-size:1.2rem;border-radius:18px;
+    background:linear-gradient(110deg,#4c1d95,#831843,#7f1d1d);box-shadow:0 0 30px rgba(190,24,93,.45)}
+  .total b{color:#fde68a}
+
+  .pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .pill{font:inherit;color:inherit;cursor:pointer;padding:9px 18px;border:2px solid transparent;border-radius:99px;
+    background:linear-gradient(#140b26,#140b26) padding-box,var(--edge) border-box;transition:.2s}
+  .pill:hover,.pill:focus-visible{outline:none;transform:scale(1.06);box-shadow:0 0 20px rgba(168,85,247,.7)}
+
+  /* Popup-vinduet */
+  dialog{color:var(--ink);width:92%;max-width:560px;padding:28px;border:2px solid transparent;border-radius:22px;
+    background:var(--card) padding-box,var(--edge) border-box;box-shadow:0 0 70px rgba(168,85,247,.5)}
+  dialog[open]{animation:poof .35s ease-out}
+  dialog::backdrop{background:rgba(5,2,12,.78);backdrop-filter:blur(5px)}
+  dialog h3{font-family:Cinzel,serif;margin:0 0 6px;font-size:1.4rem;color:#e9d5ff}
+  dialog .big{font-size:3rem;filter:drop-shadow(0 0 14px var(--purple))}
+  dialog table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+  dialog td,dialog th{border:1px solid #3d2a66;padding:6px 8px;text-align:left}
+  dialog th{background:#2a1650}
+  dialog code{background:#2a1650;color:#fde68a;padding:1px 6px;border-radius:6px}
+  dialog a{color:var(--cyan)}
+  .close{margin-top:14px;padding:11px 24px;border:none;border-radius:12px;font:inherit;font-weight:600;color:#fff;cursor:pointer;
+    background:linear-gradient(120deg,#7c3aed,#be123c);box-shadow:0 0 18px rgba(168,85,247,.5)}
+
+  footer{text-align:center;color:var(--mut);padding:30px 20px 50px;font-size:.9rem}
+  footer::before{content:"\2726";display:block;color:var(--gold);font-size:1.4rem;margin-bottom:8px}
+
+  @media(max-width:600px){
+    .flow{flex-direction:column;align-items:center}
+    .flow .card{flex:none;width:100%;max-width:320px}
+    .arrow{transform:rotate(90deg)}
+  }
+  @keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+  @keyframes glow{from{text-shadow:0 0 12px #a855f7}to{text-shadow:0 0 24px #f43f5e,0 0 48px #a855f7}}
+  @keyframes poof{from{opacity:0;transform:scale(.7) rotate(-4deg)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const farger = ['#c084fc','#f43f5e','#fbbf24','#22d3ee'];
+  let sist = 0;
+  const gnist = e => {
+    if (e.type === 'pointermove' && Date.now() - sist < 60) return;
+    sist = Date.now();
+    const s = document.createElement('span');
+    const f = farger[Math.floor(Math.random() * farger.length)];
+    s.textContent = '✦';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;pointer-events:none;z-index:99;color:${f};text-shadow:0 0 8px ${f};font-size:${10 + Math.random() * 14}px`;
+    document.body.appendChild(s);
+    s.animate([
+      { transform: 'translate(-50%,-50%)', opacity: 1 },
+      { transform: `translate(${Math.random() * 60 - 30}px,${20 + Math.random() * 30}px) rotate(180deg) scale(0)`, opacity: 0 }
+    ], { duration: 800, easing: 'ease-out' }).onfinish = () => s.remove();
+  };
+  addEventListener('pointermove', gnist);
+  addEventListener('pointerdown', gnist);
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Slik fungerer enokm.no<br> en oversikt til Enok!</h1>
+  <p>En enkel guide: hvordan en nettside kommer fra en idé til nettleseren din.<br>👆 Trykk på boksene for å lære mer!</p>
+  <p>God jul! 🎅🎄</p>
+  <p>PS. Denne siden er laget av en AI, som jeg, Håkon, fortalte hva jeg ønsket at den skulle lage</p>
+</header>
+
+<main>
+
+<section>
+  <h2>🧩 Delene som får siden til å virke</h2>
+  <p class="sub">Tenk deg at nettsiden er en butikk. Her er alt som trengs.</p>
+  <div class="grid">
+    <button class="card" data-id="html"><span class="n">1</span><span class="e">📄</span><b>HTML-filene</b><span class="s">Selve innholdet (teksten og bildene)</span></button>
+    <button class="card" data-id="github"><span class="n">2</span><span class="e">🐙</span><b>GitHub</b><span class="s">Lagrer filene dine på nett</span></button>
+    <button class="card" data-id="pages"><span class="n">3</span><span class="e">🚀</span><b>GitHub Pages</b><span class="s">Gjør filene om til en nettside</span></button>
+    <button class="card" data-id="domain"><span class="n">4</span><span class="e">🏷️</span><b>Domenet</b><span class="s">Navnet: enokm.no</span></button>
+    <button class="card" data-id="registrar"><span class="n">5</span><span class="e">🏢</span><b>Registraren, itpays.no</b><span class="s">Butikken der du, altså jeg, kjøpte navnet enokm.no</span></button>
+    <button class="card" data-id="dns"><span class="n">6</span><span class="e">📒</span><b>DNS</b><span class="s">Telefonkatalogen til internett</span></button>
+  </div>
+</section>
+
+<section>
+  <h2>🔎 Hva skjer når noen åpner enokm.no?</h2>
+  <p class="sub">Dette skjer på under ett sekund!</p>
+  <div class="flow">
+    <button class="card" data-id="browser"><span class="e">🧑‍💻</span><b>1. Du skriver adressen</b><span class="s">i nettleseren</span></button>
+    <div class="arrow">➜</div>
+    <button class="card" data-id="dns"><span class="e">📒</span><b>2. DNS slår opp</b><span class="s">«Hvor bor enokm.no?»</span></button>
+    <div class="arrow">➜</div>
+    <button class="card" data-id="pages"><span class="e">🚀</span><b>3. GitHub Pages svarer</b><span class="s">Henter filene</span></button>
+    <div class="arrow">➜</div>
+    <button class="card" data-id="html"><span class="e">📄</span><b>4. Siden vises!</b><span class="s">Nettleseren tegner HTML</span></button>
+  </div>
+</section>
+
+<section>
+  <h2>💰 Hva koster det?</h2>
+  <p class="sub">Nesten alt er gratis. Trykk for å se hvorfor.</p>
+  <div class="grid">
+    <button class="card paid" data-id="domain"><span class="e">🏷️</span><b>Domenet enokm.no</b><span class="tag">150 kr</span></button>
+    <button class="card free" data-id="github"><span class="e">🐙</span><b>GitHub</b><span class="tag">0 kr</span></button>
+    <button class="card free" data-id="pages"><span class="e">🚀</span><b>GitHub Pages (hosting)</b><span class="tag">0 kr</span></button>
+    <button class="card free" data-id="https"><span class="e">🔒</span><b>Sikker side (HTTPS)</b><span class="tag">0 kr</span></button>
+  </div>
+  <div class="total">Totalt: <b>ca 150 kr i året</b> 🎉 (resten er gratis)</div>
+</section>
+
+<section>
+  <h2>🛠️ Hvor kan jeg lage HTML-filene?</h2>
+  <p class="sub">Alle disse er gratis. Velg den som passer deg best.</p>
+  <div class="grid">
+    <button class="card free" data-id="claude"><span class="e">🤖</span><b>AI</b><span class="s">Be en AI skrive siden for deg</span></button>
+    <button class="card free" data-id="codepen"><span class="e">🖊️</span><b>CodePen</b><span class="s">Prøv koden og se resultatet</span></button>
+    <button class="card free" data-id="vscode"><span class="e">💻</span><b>VS Code</b><span class="s">Ekte kodeprogram</span></button>
+    <button class="card free" data-id="githubdev"><span class="e">🌐</span><b>github.dev</b><span class="s">Rediger rett i nettleseren</span></button>
+    <button class="card free" data-id="w3"><span class="e">📚</span><b>W3Schools</b><span class="s">Lær HTML og test med en gang</span></button>
+    <button class="card free" data-id="notepad"><span class="e">📝</span><b>Notisblokk</b><span class="s">Det enkleste du kan bruke</span></button>
+  </div>
+</section>
+
+<section>
+  <h2>🤓 Vil du vite enda mer?</h2>
+  <div class="pills">
+    <button class="pill" data-id="norid">🗂️ Norid</button>
+    <button class="pill" data-id="cname">📎 CNAME-filen</button>
+    <button class="pill" data-id="https">🔒 HTTPS</button>
+    <button class="pill" data-id="hosting">🖥️ Hva er hosting?</button>
+  </div>
+</section>
+
+</main>
+
+<footer>Laget for å forklare hvordan enokm.no fungerer. Ingen kode trengs for å forstå det 😊</footer>
+
+<dialog id="dlg">
+  <div id="content"></div>
+  <form method="dialog"><button class="close">Lukk ✖</button></form>
+</dialog>
+
+<script>
+const D = {
+  html: ["📄","HTML-filene","<p><b>HTML</b> er språket nettsider er skrevet i. Det er bare vanlige tekstfiler som forteller nettleseren hva som skal stå på siden: overskrifter, tekst, bilder og lenker.</p><p>Filen som heter <code>index.html</code> er forsiden. Alle nettsider starter der.</p><p>Tenk på det som <i>innholdet i butikken</i>.</p>"],
+  github: ["🐙","GitHub","<p>GitHub er en nettside der programmerere lagrer filer og kode. Hver samling filer kalles et <b>repo</b> (repository).</p><p>Her ligger HTML-filene til enokm.no. Du får også full historikk, så du kan angre om noe går galt.</p><p>Det er <b>gratis</b> for vanlige brukere. 💚</p>"],
+  pages: ["🚀","GitHub Pages","<p>GitHub Pages er en gratis tjeneste fra GitHub. Den tar filene i repoet ditt og viser dem som en ekte nettside.</p><p>Å kjøre en slik tjeneste kalles <b>hosting</b>. Normalt koster hosting penger, men GitHub Pages er gratis for åpne repoer.</p><p>Den støtter også eget domene, så siden kan hete enokm.no i stedet for brukernavn.github.io.</p>"],
+  domain: ["🏷️","Domenet","<p>Et <b>domene</b> er adressen til nettsiden din. Her: <code>enokm.no</code>.</p><p>Uten domene måtte folk skrive en lang, rar adresse. Med domene blir det enkelt å huske.</p><p>Endelsen <b>.no</b> betyr at det er et norsk domene.</p><p>💰 Kostnad: <b>150 kr i året, inntil videre sponset av Håkon</b>. Det er den eneste utgiften. Domener leies, og du betaler for å beholde navnet.</p>"],
+  registrar: ["🏢","Registraren","<p>En <b>registrar</b> er en butikk der du kan kjøpe og leie domenenavn. Det er her de 150 kronene ble brukt.</p><p>Eksempler på norske registrarer: itpays.no, Domeneshop, One.com, Nameheaven og mange flere.</p><p>Registraren sørger for at navnet står på <i>ditt</i> navn (altså Håkon sitt, til vi får flyttet det til deg etter hvert), og her styrer du også DNS-innstillingene.</p><p>Tenk: butikken som selger deg et navneskilt til butikken din.</p>"],
+  dns: ["📒","DNS","<p><b>DNS</b> er internetts telefonkatalog. Datamaskiner snakker med tall (IP-adresser), men vi mennesker liker navn.</p><p>Når du skriver <code>enokm.no</code>, spør nettleseren DNS: «Hvilken datamaskin har denne siden?» DNS svarer med en adresse.</p><p>Disse innstillingene gjør at enokm.no peker til GitHub:</p><table><tr><th>Type</th><th>Navn</th><th>Verdi</th></tr><tr><td>A</td><td>@</td><td>185.199.108.153</td></tr><tr><td>A</td><td>@</td><td>185.199.109.153</td></tr><tr><td>A</td><td>@</td><td>185.199.110.153</td></tr><tr><td>A</td><td>@</td><td>185.199.111.153</td></tr><tr><td>CNAME</td><td>www</td><td>ditt-brukernavn.github.io</td></tr></table><p>Dette er GitHubs offisielle adresser for GitHub Pages.</p>"],
+  browser: ["🧑‍💻","Nettleseren","<p>Nettleseren (Chrome, Safari, Firefox, Edge …) er programmet du bruker for å se nettsider.</p><p>Når du skriver en adresse, gjør den jobben i bakgrunnen: spør DNS, henter filene og tegner siden på skjermen.</p>"],
+  https: ["🔒","HTTPS (hengelåsen)","<p>HTTPS betyr at forbindelsen mellom deg og nettsiden er <b>kryptert</b>. Ingen kan lese eller endre det som sendes underveis.</p><p>Du ser det som en lås ved adressen i nettleseren.</p><p>GitHub Pages ordner dette gratis. Du må bare huke av for <b>Enforce HTTPS</b> i innstillingene.</p><p>💰 Kostnad: <b>0 kr</b></p>"],
+  norid: ["🗂️","Norid","<p><b>Norid</b> er den norske organisasjonen som styrer alle .no-domener. Du kan si at Norid eier hele «.no-delen» av internett.</p><p>Registrarer er mellomleddet: de kjøper og selger domener på vegne av Norid.</p><p>Kunnskapsbit: Hvem som eier et .no-domene, kan du slå opp hos Norid.</p>"],
+  cname: ["📎","CNAME-filen","<p>I repoet ligger en liten fil som heter <code>CNAME</code> (uten .txt). Inni står det bare: <code>enokm.no</code>.</p><p>Den forteller GitHub Pages at denne siden skal vises på ditt eget domene.</p><p>Ofte lager GitHub den automatisk når du fyller inn domenet under Settings → Pages → Custom domain.</p>"],
+  hosting: ["🖥️","Hva er hosting?","<p>Hosting betyr at en datamaskin (en <b>server</b>) står på hele døgnet og sender nettsiden din til alle som spør.</p><p>Det er som å leie en hylle i en butikk som alltid er åpen. Mange hosting-tjenester koster penger. GitHub Pages gir deg hylla gratis.</p>"],
+  claude: ["🤖","Bruk en AI", "<p>Som claude, chatgpt, gemini eller andre. Du kan skrive for eksempel: <i>«Lag en enkel nettside om hobbyen min som én HTML-fil»</i>, og få ferdig kode.</p><p>Kopier koden, lim den inn i en fil som heter <code>index.html</code> og last den opp til GitHub.</p><p>Du kan også be den endre farger, legge til knapper osv.</p>"],
+  ai: ["✨","Andre AI-er","<p>Flere AI-er kan skrive HTML for deg, for eksempel ChatGPT og Gemini. Fungerer likt: beskriv siden, få koden, lagre som <code>index.html</code>.</p><p>Tips: Skriv at du vil ha <b>alt i én fil</b>, så er det enklest å legge ut.</p><p>Gratisversjoner finnes, men grenser kan variere.</p>"],
+  vscode: ["💻","Visual Studio Code","<p>Et gratis kodeprogram fra Microsoft som profesjonelle bruker. Det farger koden og hjelper deg å skrive riktig.</p><p>Installeres på datamaskinen din. <a href='https://code.visualstudio.com' target='_blank' rel='noopener'>code.visualstudio.com</a></p>"],
+  githubdev: ["🌐","github.dev","<p>Åpne repoet ditt på GitHub og trykk på <b>.</b> (punktum-tasten). Da åpnes en editor rett i nettleseren, uten installasjon.</p><p>Du kan redigere filene og lagre endringene (commit) direkte.</p>"],
+  codepen: ["🖊️","CodePen","<p>Skriv HTML og se resultatet live ved siden av. Perfekt for å prøve ting ut før du legger det på siden. Jeg, Håkon, brukte denne for å redigere koden som AI-en laget.</p><p><a href='https://codepen.io' target='_blank' rel='noopener'>codepen.io</a></p>"],
+  w3: ["📚","W3Schools","<p>Her kan du lære HTML steg for steg og teste kode i «Try it Yourself»-editoren med en gang.</p><p><a href='https://www.w3schools.com/html/' target='_blank' rel='noopener'>w3schools.com/html</a></p>"],
+  notepad: ["📝","Notisblokk / TextEdit","<p>HTML er bare tekst, så du trenger egentlig ikke noe fancy. Skriv koden i Notisblokk (Windows) eller TextEdit (Mac), og lagre som <code>index.html</code>.</p><p>Dobbeltklikk filen, så åpnes den i nettleseren.</p>"]
+};
+const dlg = document.getElementById('dlg'), box = document.getElementById('content');
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-id]');
+  if (!el) return;
+  const d = D[el.dataset.id];
+  if (!d) return;
+  box.innerHTML = '<div class="big">'+d[0]+'</div><h3>'+d[1]+'</h3>'+d[2];
+  dlg.showModal();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
